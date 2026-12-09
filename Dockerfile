@@ -4,7 +4,7 @@ WORKDIR /app
 
 COPY . .
 
-RUN cd mcp-server && npm ci --omit=dev
+RUN cd mcp-server && npm install --omit=dev
 
 RUN npm install -g supergateway@4.4.0
 
@@ -13,4 +13,4 @@ ENV PORT=10000
 
 EXPOSE 10000
 
-CMD ["sh", "-c", "cd /app/mcp-server && supergateway --stdio 'node index.js' --outputTransport streamableHttp --stateful --host 0.0.0.0 --port $PORT --streamableHttpPath /mcp --healthEndpoint /healthz"]
+CMD ["sh", "-c", "cd /app/mcp-server && supergateway --stdio 'node index.js' --outputTransport streamableHttp --stateful --host 0.0.0.0 --port $PORT --streamableHttpPath /mcp --healthEndpoint /healthz --healthCheck server --logLevel debug"]
